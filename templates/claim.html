@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Claim Item - CampusFind</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>Campus<span>Find</span></h2>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <section class="form-container">
+
+        <h1>Claim This Item</h1>
+
+        <p>Enter details to help verify that this item belongs to you.</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+        <h2>{{ item['item_name'] }}</h2>
+
+        <p>{{ item['description'] }}</p>
+
+        <p>📍 {{ item['location'] }}</p>
+
+        <form method="POST">
+
+            <label>Why does this item belong to you?</label>
+
+            <textarea
+                name="message"
+                placeholder="Describe identifying details that can help verify your ownership..."
+                required></textarea>
+
+            <button type="submit">Submit Claim Request</button>
+
+        </form>
+
+        <a class="back-link" href="/">← Back to Home</a>
+
+    </section>
+
+</body>
+</html>

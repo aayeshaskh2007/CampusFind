@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CampusFind</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>Campus<span>Find</span></h2>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <section class="form-container">
+
+        <h1>Welcome, {{ user_name }}!</h1>
+
+        <p>This is your CampusFind Dashboard.</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+        <h2>My Account</h2>
+
+        <p>You are successfully logged in.</p>
+
+
+        <h2>My Claim Requests</h2>
+
+        {% if claims %}
+
+        {% for claim in claims %}
+
+        <div class="item-card">
+
+            <h3>{{ claim['item_name'] }}</h3>
+
+            <p>Claim Message: {{ claim['message'] }}</p>
+
+            <p>
+                Claim Status:
+                <strong class="status-{{ claim['status']|lower }}">
+                    {{ claim['status'] }}
+                </strong>
+            </p>
+        </div>
+
+        {% endfor %}
+
+        {% else %}
+
+        <p>You have not submitted any claim requests yet.</p>
+
+        {% endif %}
+
+
+        <a href="/report">
+            <button type="button">Report an Item</button>
+        </a>
+
+        <br><br>
+
+        <a class="back-link" href="/">← Back to Home</a>
+
+    </section>
+
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Item - CampusFind</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>Campus<span>Find</span></h2>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#lost">Lost Items</a>
+            <a href="/#found">Found Items</a>
+        </div>
+    </nav>
+
+    <section class="form-container">
+
+        <h1>Report an Item</h1>
+        <p>Help your campus community find lost belongings.</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+        <form action="/report" method="POST">
+
+            <label>Item Name</label>
+            <input type="text" name="item_name" placeholder="Example: Black Wallet" required minlength="2"
+                maxlength="50">
+
+            <label>Report Type</label>
+            <select name="item_type" required>
+                <option value="">Select Lost or Found</option>
+                <option value="Lost">Lost Item</option>
+                <option value="Found">Found Item</option>
+            </select>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Describe your item..." required minlength="5"
+                maxlength="300"></textarea>
+
+            <label>Location</label>
+            <input type="text" name="location" placeholder="Where was it lost or found?" required minlength="2"
+                maxlength="100">
+            <label>Contact Information</label>
+            <input type="text" name="contact" placeholder="Your email or 10-digit phone number" required
+                pattern="([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|[6-9][0-9]{9})"
+                title="Enter a valid email address or 10-digit Indian mobile number">
+
+            <button type="submit" id="submitBtn">Submit Report</button>
+            <p id="testMessage"></p>
+
+        </form>
+
+        <a class="back-link" href="/">← Back to Home</a>
+
+    </section>
+
+    <script src="/static/js/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - CampusFind</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>Campus<span>Find</span></h2>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <section class="items-section">
+
+        <h1 class="admin-heading">Admin Dashboard</h1>
+        <p>Manage student claim requests.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+        {% for claim in claims %}
+
+        <div class="item-card">
+
+            <h3>{{ claim['item_name'] }}</h3>
+
+            <p><strong>Student:</strong> {{ claim['full_name'] }}</p>
+
+            <p><strong>Email:</strong> {{ claim['email'] }}</p>
+
+            <p><strong>Claim Message:</strong> {{ claim['message'] }}</p>
+
+            <strong>Status:</strong>
+            <strong class="status-{{ claim['status']|lower }}">
+                {{ claim['status'] }}
+            </strong>
+            {% if claim['status'] == 'Pending' %}
+
+            <form method="POST" action="{{ url_for('update_claim', claim_id=claim['id']) }}">
+                <button type="submit" name="status" value="Approved" class="approve-btn">
+                    Approve
+                </button>
+                <button type="submit" name="status" value="Rejected" class="reject-btn">
+                    Reject
+                </button>
+            </form>
+
+            {% elif claim['status'] == 'Approved' %}
+
+            <p style="color: green;">Claim Approved Successfully!</p>
+
+            {% elif claim['status'] == 'Rejected' %}
+
+            <p style="color: red;">Claim Rejected.</p>
+
+            {% endif %}
+
+        </div>
+
+        {% else %}
+
+        <p>No claim requests available.</p>
+
+        {% endfor %}
+
+    </section>
+
+</body>
+
+</html>
